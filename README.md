@@ -62,7 +62,7 @@ MySQL (Docker)
 ## 🚧 Estado del proyecto
 
 - [x] Proyecto inicial (Spring Initializr)
-- [ ] Base de datos MySQL con Docker
+- [x] Base de datos MySQL con Docker
 - [ ] Entidad Libro y API REST
 - [ ] Pantallas HTML con CRUD
 - [ ] Validaciones

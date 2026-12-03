@@ -61,3 +61,80 @@ footer {
     color: #777;
     padding: 16px;
 }
+
+[hidden] {
+    display: none !important;
+}
+
+.encabezado-seccion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+button {
+    cursor: pointer;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 4px;
+    background-color: #2c3e50;
+    color: white;
+    font-size: 0.95rem;
+}
+
+button:hover {
+    background-color: #3d566e;
+}
+
+button.secundario {
+    background-color: #95a5a6;
+}
+
+.acciones button {
+    background: none;
+    padding: 4px 6px;
+    font-size: 1.1rem;
+}
+
+.acciones button:hover {
+    background-color: #ecf0f1;
+}
+
+form {
+    display: grid;
+    gap: 6px;
+    max-width: 480px;
+    background-color: white;
+    padding: 16px;
+    margin-bottom: 24px;
+    border-radius: 4px;
+}
+
+form input[type="text"],
+form input[type="number"],
+form select {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+label {
+    font-weight: bold;
+    margin-top: 6px;
+}
+
+label.casilla {
+    font-weight: normal;
+}
+
+.botones-formulario {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.exito {
+    color: #1e8449;
+    font-weight: bold;
+}

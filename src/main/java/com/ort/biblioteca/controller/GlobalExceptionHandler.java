@@ -1,5 +1,6 @@
 package com.ort.biblioteca.controller;
 
+import com.ort.biblioteca.service.NoEncontradoException;
 import com.ort.biblioteca.dto.ErrorRespuesta;
 import com.ort.biblioteca.service.ConflictoException;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -39,6 +40,13 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ConflictoException.class)
     public ResponseEntity<ErrorRespuesta> manejarConflicto(ConflictoException ex) {
         return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(new ErrorRespuesta(ex.getMessage(), Map.of()));
+    }
+
+    // Se pidió algo que no existe (un libro o un préstamo) → 404
+    @ExceptionHandler(NoEncontradoException.class)
+    public ResponseEntity<ErrorRespuesta> manejarNoEncontrado(NoEncontradoException ex) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(new ErrorRespuesta(ex.getMessage(), Map.of()));
     }
 

@@ -12,8 +12,8 @@ public class AutenticacionInterceptor implements HandlerInterceptor {
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler)
             throws Exception {
 
-        // Consultar el catálogo es público
-        if ("GET".equals(request.getMethod())) {
+        // Consultar el catálogo es público; los préstamos tienen datos personales y no
+        if ("GET".equals(request.getMethod()) && request.getRequestURI().startsWith("/api/libros")) {
             return true;
         }
 

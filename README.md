@@ -67,4 +67,4 @@ MySQL (Docker)
 - [x] Pantallas HTML con CRUD
 - [x] Validaciones
 - [x] Login de administrador
-- [ ] Préstamos
+- [x] Préstamos

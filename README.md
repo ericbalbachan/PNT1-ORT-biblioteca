@@ -1,9 +1,9 @@
 # 📚 Biblioteca — TP PNT1
 
 Sistema web para gestionar el catálogo y los préstamos de una biblioteca.
-Trabajo práctico grupal de **Programación en Nuevas Tecnologías 1** (ORT, 2do cuatrimestre 2026).
+Trabajo práctico individual de **Programación en Nuevas Tecnologías 1** (ORT, 2do cuatrimestre 2026).
 
-## 👥 Integrantes
+## 👤 Autor
 
 - Eric Balbachan
 

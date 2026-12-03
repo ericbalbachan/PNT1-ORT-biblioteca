@@ -14,3 +14,8 @@ spring:
 
 server:
   port: 8080
+
+biblioteca:
+  admin:
+    usuario: admin
+    password: admin1234

@@ -5,7 +5,9 @@ import com.ort.biblioteca.service.LibroService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
+import jakarta.validation.Valid;
+import com.ort.biblioteca.dto.ErrorRespuesta;
+import java.util.Map;
 import java.util.List;
 import java.util.Optional;
 
@@ -34,33 +36,27 @@ public class LibroController {
     }
 
     @PostMapping
-    public ResponseEntity<?> crear(@RequestBody Libro libro) {
-        try {
-            Libro creado = libroService.crear(libro);
-            return ResponseEntity.status(HttpStatus.CREATED).body(creado);
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
-        }
+    public ResponseEntity<Libro> crear(@Valid @RequestBody Libro libro) {
+        Libro creado = libroService.crear(libro);
+        return ResponseEntity.status(HttpStatus.CREATED).body(creado);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> actualizar(@PathVariable Long id, @RequestBody Libro datos) {
-        try {
-            Optional<Libro> actualizado = libroService.actualizar(id, datos);
-            if (actualizado.isPresent()) {
-                return ResponseEntity.ok(actualizado.get());
-            }
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Libro no encontrado");
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
+    public ResponseEntity<?> actualizar(@PathVariable Long id, @Valid @RequestBody Libro datos) {
+        Optional<Libro> actualizado = libroService.actualizar(id, datos);
+        if (actualizado.isPresent()) {
+            return ResponseEntity.ok(actualizado.get());
         }
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(new ErrorRespuesta("Libro no encontrado", Map.of()));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> eliminar(@PathVariable Long id) {
+    public ResponseEntity<?> eliminar(@PathVariable Long id) {
         if (libroService.eliminar(id)) {
             return ResponseEntity.noContent().build();
         }
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Libro no encontrado");
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(new ErrorRespuesta("Libro no encontrado", Map.of()));
     }
 }

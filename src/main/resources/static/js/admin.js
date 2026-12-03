@@ -72,6 +72,7 @@ function crearBoton(icono, descripcion, alHacerClic) {
 
 // ---------- Formulario: abrir, completar y cerrar ----------
 function nuevoLibro() {
+    limpiarErrores();
     formulario.reset();
     campoId.value = "";
     tituloFormulario.textContent = "Nuevo libro";
@@ -80,6 +81,7 @@ function nuevoLibro() {
 }
 
 function editarLibro(libro) {
+    limpiarErrores();
     campoId.value = libro.id;
     campoTitulo.value = libro.titulo;
     campoAutor.value = libro.autor;
@@ -94,6 +96,7 @@ function editarLibro(libro) {
 }
 
 function cerrarFormulario() {
+    limpiarErrores();
     formulario.reset();
     campoId.value = "";
     formulario.hidden = true;
@@ -113,6 +116,7 @@ function leerFormulario() {
 // ---------- Guardar: crear (POST) o modificar (PUT) ----------
 async function guardarLibro(evento) {
     evento.preventDefault();
+    limpiarErrores();
 
     const libro = leerFormulario();
     const id = campoId.value;
@@ -129,8 +133,9 @@ async function guardarLibro(evento) {
         });
 
         if (!respuesta.ok) {
-            const detalle = await respuesta.text();
-            mostrarMensaje("No se pudo guardar. " + detalle, "error");
+            const error = await leerError(respuesta);
+            mostrarMensaje("No se pudo guardar. " + error.mensaje, "error");
+            mostrarErroresDeCampos(error.errores);
             return;
         }
 
@@ -153,8 +158,8 @@ async function eliminarLibro(libro) {
         const respuesta = await fetch(URL_API + "/" + libro.id, { method: "DELETE" });
 
         if (!respuesta.ok) {
-            const detalle = await respuesta.text();
-            mostrarMensaje("No se pudo eliminar. " + detalle, "error");
+            const error = await leerError(respuesta);
+            mostrarMensaje("No se pudo eliminar. " + error.mensaje, "error");
             return;
         }
 
@@ -172,6 +177,36 @@ async function eliminarLibro(libro) {
 function mostrarMensaje(texto, tipo) {
     mensaje.textContent = texto;
     mensaje.className = tipo;
+}
+
+// Lee el error que devolvió el backend con el formato { mensaje, errores }
+async function leerError(respuesta) {
+    try {
+        const datos = await respuesta.json();
+        return {
+            mensaje: datos.mensaje ?? "Error " + respuesta.status,
+            errores: datos.errores ?? {}
+        };
+    } catch {
+        return { mensaje: "Error " + respuesta.status, errores: {} };
+    }
+}
+
+// Muestra cada error debajo de su campo
+function mostrarErroresDeCampos(errores) {
+    for (const campo in errores) {
+        const span = document.getElementById("error-" + campo);
+        if (span) {
+            span.textContent = errores[campo];
+        }
+    }
+}
+
+// Borra los errores de todos los campos
+function limpiarErrores() {
+    for (const span of document.querySelectorAll(".error-campo")) {
+        span.textContent = "";
+    }
 }
 
 // ---------- Conectar los eventos e iniciar ----------

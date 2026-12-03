@@ -26,7 +26,7 @@ public class LibroService {
 
     public Libro crear(Libro libro) {
         if (libroRepository.existsByIsbn(libro.getIsbn())) {
-            throw new IllegalArgumentException("Ya existe un libro con el ISBN " + libro.getIsbn());
+            throw new ConflictoException("Ya existe un libro con el ISBN " + libro.getIsbn());
         }
         libro.setId(null);
         return libroRepository.save(libro);
@@ -37,7 +37,7 @@ public class LibroService {
             return Optional.empty();
         }
         if (libroRepository.existsByIsbnAndIdNot(datos.getIsbn(), id)) {
-            throw new IllegalArgumentException("Ya existe otro libro con el ISBN " + datos.getIsbn());
+            throw new ConflictoException("Ya existe otro libro con el ISBN " + datos.getIsbn());
         }
         datos.setId(id);
         return Optional.of(libroRepository.save(datos));

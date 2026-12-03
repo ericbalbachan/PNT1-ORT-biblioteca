@@ -138,3 +138,12 @@ label.casilla {
     color: #1e8449;
     font-weight: bold;
 }
+
+.error-campo {
+    color: #c0392b;
+    font-size: 0.85rem;
+}
+
+input:invalid:not(:placeholder-shown):not(:focus) {
+    border-color: #c0392b;
+}

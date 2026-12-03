@@ -31,16 +31,24 @@
             <input type="hidden" id="id">
 
             <label for="titulo">Título</label>
-            <input type="text" id="titulo" required maxlength="150">
+            <input type="text" id="titulo" required maxlength="150"
+                   pattern="[^<>]*" title="No puede contener los caracteres < o >">
+            <span class="error-campo" id="error-titulo"></span>
 
             <label for="autor">Autor</label>
-            <input type="text" id="autor" required maxlength="100">
+            <input type="text" id="autor" required maxlength="100"
+                   pattern="[^<>]*" title="No puede contener los caracteres < o >">
+            <span class="error-campo" id="error-autor"></span>
 
             <label for="isbn">ISBN</label>
-            <input type="text" id="isbn" required maxlength="20">
+            <input type="text" id="isbn" required maxlength="17"
+                   pattern="[0-9X\-]{10,17}"
+                   title="Entre 10 y 17 caracteres: solo números, guiones y la letra X">
+            <span class="error-campo" id="error-isbn"></span>
 
             <label for="anioPublicacion">Año de publicación</label>
-            <input type="number" id="anioPublicacion" min="0" max="2100">
+            <input type="number" id="anioPublicacion" min="1" max="2100">
+            <span class="error-campo" id="error-anioPublicacion"></span>
 
             <label for="genero">Género</label>
             <select id="genero">
@@ -52,6 +60,7 @@
                 <option value="Historia">Historia</option>
                 <option value="Ciencia">Ciencia</option>
             </select>
+            <span class="error-campo" id="error-genero"></span>
 
             <label class="casilla">
                 <input type="checkbox" id="disponible" checked>

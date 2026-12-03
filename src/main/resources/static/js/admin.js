@@ -1,16 +1,13 @@
 const URL_API = "/api/libros";
 
 // ---------- Referencias a elementos del HTML ----------
-const contenido = document.getElementById("contenido");
-const usuarioActual = document.getElementById("usuario-actual");
-const botonSalir = document.getElementById("boton-salir");
-const mensaje = document.getElementById("mensaje");
 const tabla = document.getElementById("tabla-libros");
 const cuerpoTabla = document.getElementById("cuerpo-tabla");
 const formulario = document.getElementById("formulario-libro");
 const tituloFormulario = document.getElementById("titulo-formulario");
 const botonNuevo = document.getElementById("boton-nuevo");
 const botonCancelar = document.getElementById("boton-cancelar");
+const botonSalir = document.getElementById("boton-salir");
 
 const campoId = document.getElementById("id");
 const campoTitulo = document.getElementById("titulo");
@@ -18,43 +15,6 @@ const campoAutor = document.getElementById("autor");
 const campoIsbn = document.getElementById("isbn");
 const campoAnio = document.getElementById("anioPublicacion");
 const campoGenero = document.getElementById("genero");
-const campoDisponible = document.getElementById("disponible");
-
-// ---------- Sesión ----------
-async function verificarSesion() {
-    try {
-        const respuesta = await fetch("/api/auth/sesion");
-        if (!respuesta.ok) {
-            location.replace("login.html");
-            return false;
-        }
-        const datos = await respuesta.json();
-        usuarioActual.textContent = "👤 " + datos.usuario;
-        contenido.hidden = false;
-        return true;
-    } catch {
-        location.replace("login.html");
-        return false;
-    }
-}
-
-async function cerrarSesion() {
-    try {
-        await fetch("/api/auth/logout", { method: "POST" });
-    } finally {
-        location.replace("login.html");
-    }
-}
-
-// Si el backend respondió 401, la sesión venció: volver al login
-function sesionVencida(respuesta) {
-    if (respuesta.status === 401) {
-        alert("Tu sesión expiró. Volvé a iniciar sesión.");
-        location.replace("login.html");
-        return true;
-    }
-    return false;
-}
 
 // ---------- Listar (GET) ----------
 async function cargarLibros() {
@@ -93,22 +53,6 @@ function mostrarLibros(libros) {
     }
 }
 
-function agregarCelda(fila, texto) {
-    const celda = document.createElement("td");
-    celda.textContent = texto;
-    fila.appendChild(celda);
-}
-
-function crearBoton(icono, descripcion, alHacerClic) {
-    const boton = document.createElement("button");
-    boton.type = "button";
-    boton.textContent = icono;
-    boton.title = descripcion;
-    boton.setAttribute("aria-label", descripcion);
-    boton.addEventListener("click", alHacerClic);
-    return boton;
-}
-
 // ---------- Formulario: abrir, completar y cerrar ----------
 function nuevoLibro() {
     limpiarErrores();
@@ -127,7 +71,6 @@ function editarLibro(libro) {
     campoIsbn.value = libro.isbn;
     campoAnio.value = libro.anioPublicacion ?? "";
     campoGenero.value = libro.genero ?? "";
-    campoDisponible.checked = libro.disponible;
 
     tituloFormulario.textContent = "Editar libro";
     formulario.hidden = false;
@@ -141,14 +84,14 @@ function cerrarFormulario() {
     formulario.hidden = true;
 }
 
+// La disponibilidad no se envía: la manejan los préstamos (R6)
 function leerFormulario() {
     return {
         titulo: campoTitulo.value.trim(),
         autor: campoAutor.value.trim(),
         isbn: campoIsbn.value.trim(),
         anioPublicacion: campoAnio.value === "" ? null : Number(campoAnio.value),
-        genero: campoGenero.value === "" ? null : campoGenero.value,
-        disponible: campoDisponible.checked
+        genero: campoGenero.value === "" ? null : campoGenero.value
     };
 }
 
@@ -220,47 +163,10 @@ async function eliminarLibro(libro) {
     }
 }
 
-// ---------- Mensajes ----------
-function mostrarMensaje(texto, tipo) {
-    mensaje.textContent = texto;
-    mensaje.className = tipo;
-}
-
-// Lee el error que devolvió el backend con el formato { mensaje, errores }
-async function leerError(respuesta) {
-    try {
-        const datos = await respuesta.json();
-        return {
-            mensaje: datos.mensaje ?? "Error " + respuesta.status,
-            errores: datos.errores ?? {}
-        };
-    } catch {
-        return { mensaje: "Error " + respuesta.status, errores: {} };
-    }
-}
-
-// Muestra cada error debajo de su campo
-function mostrarErroresDeCampos(errores) {
-    for (const campo in errores) {
-        const span = document.getElementById("error-" + campo);
-        if (span) {
-            span.textContent = errores[campo];
-        }
-    }
-}
-
-// Borra los errores de todos los campos
-function limpiarErrores() {
-    for (const span of document.querySelectorAll(".error-campo")) {
-        span.textContent = "";
-    }
-}
-
 // ---------- Conectar los eventos e iniciar ----------
 botonNuevo.addEventListener("click", nuevoLibro);
 botonCancelar.addEventListener("click", cerrarFormulario);
 formulario.addEventListener("submit", guardarLibro);
-
 botonSalir.addEventListener("click", cerrarSesion);
 
 async function iniciar() {

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca - Préstamos</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<header>
+    <h1>📚 Biblioteca</h1>
+    <nav>
+        <a href="index.html">Catálogo</a>
+        <a href="admin.html">Libros</a>
+        <a href="prestamos.html">Préstamos</a>
+    </nav>
+    <div class="sesion">
+        <span id="usuario-actual"></span>
+        <button type="button" id="boton-salir" class="secundario">Cerrar sesión</button>
+    </div>
+</header>
+
+<main id="contenido" hidden>
+    <section>
+        <h2>Préstamos</h2>
+
+        <p id="mensaje"></p>
+
+        <form id="formulario-prestamo">
+            <h3>Nuevo préstamo</h3>
+
+            <label for="libroId">Libro</label>
+            <select id="libroId" required>
+                <option value="">Cargando libros...</option>
+            </select>
+            <span class="error-campo" id="error-libroId"></span>
+
+            <label for="nombreLector">Nombre del lector</label>
+            <input type="text" id="nombreLector" required maxlength="100"
+                   pattern="[^<>]*" title="No puede contener los caracteres < o >">
+            <span class="error-campo" id="error-nombreLector"></span>
+
+            <div class="botones-formulario">
+                <button type="submit">📖 Prestar</button>
+            </div>
+        </form>
+
+        <label class="casilla">
+            <input type="checkbox" id="mostrar-devueltos">
+            Mostrar también los préstamos devueltos
+        </label>
+
+        <p id="sin-prestamos" hidden>No hay préstamos para mostrar.</p>
+
+        <table id="tabla-prestamos" hidden>
+            <thead>
+            <tr>
+                <th>Libro</th>
+                <th>Lector</th>
+                <th>Prestado</th>
+                <th>Fecha límite</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody id="cuerpo-tabla">
+            </tbody>
+        </table>
+    </section>
+</main>
+
+<footer>
+    <p>TP PNT1 — ORT</p>
+</footer>
+
+<script src="js/comun.js"></script>
+<script src="js/prestamos.js"></script>
+</body>
+</html>

@@ -1,7 +1,6 @@
 const formularioLogin = document.getElementById("formulario-login");
 const campoUsuario = document.getElementById("usuario");
 const campoPassword = document.getElementById("password");
-const mensaje = document.getElementById("mensaje");
 
 // Si ya hay una sesión iniciada, no tiene sentido mostrar el login
 async function verificarSesionExistente() {
@@ -18,7 +17,7 @@ async function verificarSesionExistente() {
 async function iniciarSesion(evento) {
     evento.preventDefault();
     limpiarErrores();
-    mensaje.textContent = "";
+    mostrarMensaje("", "");
 
     const datos = {
         usuario: campoUsuario.value.trim(),
@@ -37,31 +36,14 @@ async function iniciarSesion(evento) {
             return;
         }
 
-        const error = await respuesta.json().catch(() => ({}));
-        mensaje.textContent = error.mensaje ?? "No se pudo iniciar sesión.";
-        mensaje.className = "error";
-        mostrarErroresDeCampos(error.errores ?? {});
+        const error = await leerError(respuesta);
+        mostrarMensaje(error.mensaje, "error");
+        mostrarErroresDeCampos(error.errores);
 
         campoPassword.value = "";
         campoPassword.focus();
     } catch {
-        mensaje.textContent = "No se pudo conectar con el servidor.";
-        mensaje.className = "error";
-    }
-}
-
-function mostrarErroresDeCampos(errores) {
-    for (const campo in errores) {
-        const span = document.getElementById("error-" + campo);
-        if (span) {
-            span.textContent = errores[campo];
-        }
-    }
-}
-
-function limpiarErrores() {
-    for (const span of document.querySelectorAll(".error-campo")) {
-        span.textContent = "";
+        mostrarMensaje("No se pudo conectar con el servidor.", "error");
     }
 }
 

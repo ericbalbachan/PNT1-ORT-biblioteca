@@ -12,12 +12,13 @@
     <h1>📚 Biblioteca</h1>
     <nav>
         <a href="index.html">Catálogo</a>
-        <a href="admin.html">Administración</a>
-        <span class="sesion">
-            <span id="usuario-actual"></span>
-            <button type="button" id="boton-salir" class="secundario">Cerrar sesión</button>
-        </span>
+        <a href="admin.html">Libros</a>
+        <a href="prestamos.html">Préstamos</a>
     </nav>
+    <div class="sesion">
+        <span id="usuario-actual"></span>
+        <button type="button" id="boton-salir" class="secundario">Cerrar sesión</button>
+    </div>
 </header>
 
 <main id="contenido" hidden>
@@ -66,11 +67,6 @@
             </select>
             <span class="error-campo" id="error-genero"></span>
 
-            <label class="casilla">
-                <input type="checkbox" id="disponible" checked>
-                Disponible para préstamo
-            </label>
-
             <div class="botones-formulario">
                 <button type="submit">💾 Guardar</button>
                 <button type="button" id="boton-cancelar" class="secundario">Cancelar</button>
@@ -99,6 +95,7 @@
     <p>TP PNT1 — ORT</p>
 </footer>
 
+<script src="js/comun.js"></script>
 <script src="js/admin.js"></script>
 </body>
 </html>

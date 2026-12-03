@@ -63,8 +63,8 @@ MySQL (Docker)
 
 - [x] Proyecto inicial (Spring Initializr)
 - [x] Base de datos MySQL con Docker
-- [ ] Entidad Libro y API REST
-- [ ] Pantallas HTML con CRUD
-- [ ] Validaciones
+- [x] Entidad Libro y API REST
+- [x] Pantallas HTML con CRUD
+- [x] Validaciones
 - [ ] Login de administrador
 - [ ] Préstamos

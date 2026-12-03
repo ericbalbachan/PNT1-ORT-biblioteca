@@ -1,36 +1,50 @@
-// Referencias a los elementos del HTML que vamos a modificar
-const mensaje = document.getElementById("mensaje");
+// ---------- Referencias a elementos del HTML ----------
 const tabla = document.getElementById("tabla-libros");
 const cuerpoTabla = document.getElementById("cuerpo-tabla");
+const campoBusqueda = document.getElementById("busqueda");
 
-// Pide los libros al backend y los muestra
+// Última lista recibida del servidor (para filtrar sin volver a pedirla)
+let libros = [];
+
+// ---------- Cargar (GET) ----------
 async function cargarLibros() {
     try {
         const respuesta = await fetch("/api/libros");
-
         if (!respuesta.ok) {
             throw new Error("El servidor respondió con el código " + respuesta.status);
         }
-
-        const libros = await respuesta.json();
-        mostrarLibros(libros);
+        libros = await respuesta.json();
+        mostrarLibros();
     } catch (error) {
-        mensaje.textContent = "No se pudieron cargar los libros. " + error.message;
-        mensaje.className = "error";
+        mostrarMensaje("No se pudieron cargar los libros. " + error.message, "error");
     }
 }
 
-// Recibe la lista de libros y arma la tabla
-function mostrarLibros(libros) {
+// Pasa a minúsculas y quita los acentos: "Cortázar" → "cortazar"
+function normalizar(texto) {
+    return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+// ---------- Mostrar (aplicando la búsqueda) ----------
+function mostrarLibros() {
+    const buscado = normalizar(campoBusqueda.value.trim());
+    const visibles = libros.filter(libro =>
+        normalizar(libro.titulo).includes(buscado) || normalizar(libro.autor).includes(buscado));
+
     cuerpoTabla.innerHTML = "";
+    tabla.hidden = visibles.length === 0;
 
     if (libros.length === 0) {
-        mensaje.textContent = "Todavía no hay libros cargados.";
-        tabla.hidden = true;
+        mostrarMensaje("Todavía no hay libros cargados.", "");
         return;
     }
+    if (visibles.length === 0) {
+        mostrarMensaje("Ningún libro coincide con \"" + campoBusqueda.value.trim() + "\".", "");
+        return;
+    }
+    mostrarMensaje("", "");
 
-    for (const libro of libros) {
+    for (const libro of visibles) {
         const fila = document.createElement("tr");
         agregarCelda(fila, libro.titulo);
         agregarCelda(fila, libro.autor);
@@ -39,17 +53,8 @@ function mostrarLibros(libros) {
         agregarCelda(fila, libro.disponible ? "Disponible" : "Prestado");
         cuerpoTabla.appendChild(fila);
     }
-
-    mensaje.textContent = "";
-    tabla.hidden = false;
 }
 
-// Crea una celda <td> con el texto indicado y la agrega a la fila
-function agregarCelda(fila, texto) {
-    const celda = document.createElement("td");
-    celda.textContent = texto;
-    fila.appendChild(celda);
-}
-
-// Al cargar el script, pedimos los libros
+// ---------- Eventos e inicio ----------
+campoBusqueda.addEventListener("input", mostrarLibros);
 cargarLibros();

@@ -172,3 +172,14 @@ tr.vencido td {
     color: #c0392b;
     font-weight: bold;
 }
+
+#busqueda {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    padding: 8px;
+    margin: 6px 0 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}

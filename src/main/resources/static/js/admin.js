@@ -1,6 +1,9 @@
 const URL_API = "/api/libros";
 
 // ---------- Referencias a elementos del HTML ----------
+const contenido = document.getElementById("contenido");
+const usuarioActual = document.getElementById("usuario-actual");
+const botonSalir = document.getElementById("boton-salir");
 const mensaje = document.getElementById("mensaje");
 const tabla = document.getElementById("tabla-libros");
 const cuerpoTabla = document.getElementById("cuerpo-tabla");
@@ -16,6 +19,42 @@ const campoIsbn = document.getElementById("isbn");
 const campoAnio = document.getElementById("anioPublicacion");
 const campoGenero = document.getElementById("genero");
 const campoDisponible = document.getElementById("disponible");
+
+// ---------- Sesión ----------
+async function verificarSesion() {
+    try {
+        const respuesta = await fetch("/api/auth/sesion");
+        if (!respuesta.ok) {
+            location.replace("login.html");
+            return false;
+        }
+        const datos = await respuesta.json();
+        usuarioActual.textContent = "👤 " + datos.usuario;
+        contenido.hidden = false;
+        return true;
+    } catch {
+        location.replace("login.html");
+        return false;
+    }
+}
+
+async function cerrarSesion() {
+    try {
+        await fetch("/api/auth/logout", { method: "POST" });
+    } finally {
+        location.replace("login.html");
+    }
+}
+
+// Si el backend respondió 401, la sesión venció: volver al login
+function sesionVencida(respuesta) {
+    if (respuesta.status === 401) {
+        alert("Tu sesión expiró. Volvé a iniciar sesión.");
+        location.replace("login.html");
+        return true;
+    }
+    return false;
+}
 
 // ---------- Listar (GET) ----------
 async function cargarLibros() {
@@ -132,6 +171,10 @@ async function guardarLibro(evento) {
             body: JSON.stringify(libro)
         });
 
+        if (sesionVencida(respuesta)) {
+            return;
+        }
+
         if (!respuesta.ok) {
             const error = await leerError(respuesta);
             mostrarMensaje("No se pudo guardar. " + error.mensaje, "error");
@@ -156,6 +199,10 @@ async function eliminarLibro(libro) {
 
     try {
         const respuesta = await fetch(URL_API + "/" + libro.id, { method: "DELETE" });
+
+        if (sesionVencida(respuesta)) {
+            return;
+        }
 
         if (!respuesta.ok) {
             const error = await leerError(respuesta);
@@ -214,4 +261,12 @@ botonNuevo.addEventListener("click", nuevoLibro);
 botonCancelar.addEventListener("click", cerrarFormulario);
 formulario.addEventListener("submit", guardarLibro);
 
-cargarLibros();
+botonSalir.addEventListener("click", cerrarSesion);
+
+async function iniciar() {
+    if (await verificarSesion()) {
+        cargarLibros();
+    }
+}
+
+iniciar();

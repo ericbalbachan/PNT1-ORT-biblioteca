@@ -112,6 +112,7 @@ form {
 
 form input[type="text"],
 form input[type="number"],
+form input[type="password"],
 form select {
     padding: 8px;
     border: 1px solid #ccc;
@@ -146,4 +147,11 @@ label.casilla {
 
 input:invalid:not(:placeholder-shown):not(:focus) {
     border-color: #c0392b;
+}
+
+.sesion {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: 16px;
 }

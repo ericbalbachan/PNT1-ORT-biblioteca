@@ -66,5 +66,5 @@ MySQL (Docker)
 - [x] Entidad Libro y API REST
 - [x] Pantallas HTML con CRUD
 - [x] Validaciones
-- [ ] Login de administrador
+- [x] Login de administrador
 - [ ] Préstamos
